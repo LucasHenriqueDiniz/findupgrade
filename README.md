@@ -1,79 +1,40 @@
 # FindUpgrade
 
-Addon de **WoW Forever** que procura **upgrade de equipamento**: o que está **à venda no leilão (AH)** e o que vem de **quest e dungeon**. Ele compara cada peça com o que você está usando e mostra o que vale a pena, por slot, já filtrado pelo seu level e pelo seu dinheiro.
+A **WoW Forever** addon that finds better gear for your character: what is for sale at the auction house, and what comes from quests, dungeons, vendors and reputation. It compares each piece with what you are wearing and shows, slot by slot, what is worth getting, already within your level and your gold.
 
-- **Lê o AH inteiro de uma vez**, com a varredura completa da Blizzard. Ela é liberada uma vez a cada 15 minutos e leva de 1 a 2 minutos.
-- **Entende o seu papel.** Cada stat pesa de um jeito: Cura, Dano mágico, DPS de força (warrior), DPS de agilidade, Caçador e Tank. Dá pra trocar o papel na janela.
-- **Sabe o que a sua classe usa:** tipo de armadura (malha até o 40, placa depois), armas, escudo e duas armas.
-- **Armas em combo.** Compara arma de 2 mãos com 1 mão + secundária (escudo, livro ou outra arma). Usa a peça que você já tem quando ela ainda vale.
-- **Tem filtros:** level (só o seu, até +3, +5 ou +10), **preço máximo por peça** (em ouro, prata ou cobre) e "só o que cabe no meu gold".
-- **Busca no AH com um clique.** Shift+clique põe o link no chat.
-- **Quests, Dungeons e Vendedores:** um botão pra cada no alto da janela. Mostra recompensa de quest, drop de dungeon (com o boss e a % de drop) e vendedor ou intendente de reputação. O banco vem junto com o addon, não precisa de nenhum outro. Esconde a quest que você já fez e o que é da outra facção. Ver [docs/fontes.md](docs/fontes.md).
-- **Dica no tooltip:** no tooltip de qualquer item que você equipa (bolsa, loot, vendedor, recompensa de quest, link no chat) aparece se é upgrade, quanto, no lugar de quê, o que muda nos stats e de onde ele vem.
-- **Configurações** (engrenagem no alto da janela, `/fu config` ou Opções → AddOns): dica no tooltip, botões de abrir, varrer sozinho, ganho mínimo e o **peso de cada stat** do seu papel, com "voltar ao padrão".
+**[Download](https://github.com/LucasHenriqueDiniz/findupgrade/archive/refs/heads/main.zip)** · [Tudo em português](docs/LEIAME.md)
 
-## Instalar
+- **It reads the whole auction house at once.** The scan takes 1 to 2 minutes, and the game allows one every 15.
+- **It knows your role.** Healing, spell damage, strength or agility DPS, hunter and tank each value stats differently. You can change the weight of any stat.
+- **It thinks of weapons in pairs.** A two-handed weapon is compared with one hand plus shield, book or a second weapon, using what you already have.
+- **It tells you in the tooltip.** Hover any item and see if it is an upgrade, how much, in place of what, and where it comes from.
+- **You set the limits:** level, highest price per piece, and only what your gold can pay.
 
-1. Baixe o zip pelo **Code → Download ZIP** desta página, ou pela aba Releases se tiver uma.
-2. Abra o zip e copie a pasta **`FindUpgrade`** (a que tem o `FindUpgrade.toc` dentro) para:
+The window is in Portuguese. The stats are read in any language of the game, but a few of them, such as hit and critical chance, only with the game in English.
+
+## Installing it
+
+1. Download the ZIP above and open it.
+2. Copy the folder **`FindUpgrade`**, the one with `FindUpgrade.toc` inside, to:
    ```
    World of Warcraft\_forever_\Interface\AddOns\
    ```
-3. **Feche e abra o jogo.** Addon novo não aparece só com `/reload`.
+3. Close the game and open it again. `/reload` is not enough for a new addon.
 
-## Usar
+## Using it
 
-1. Abra pelo **botão verde na borda direita da janela do personagem** (tecla C), pelo botão **Gear upgrade** no leiloeiro, por um atalho de teclado (Opções → Atalhos → FindUpgrade), pelo menu de addons do minimapa (se o seu cliente tiver), ou digitando `/findupgrade` (ou `/fu`). No alto da janela, troque entre **Leilão**, **Quests**, **Dungeons** e **Vendedores**. Os três últimos não precisam do leiloeiro: `/fu quests`, `/fu dungeons` e `/fu vendedores` abrem direto.
-2. Na primeira vez ele varre o AH inteiro. Isso leva de 1 a 2 minutos, e a janela se atualiza sozinha quando acaba.
-3. **Esquerda:** os slots, com o maior ganho de cada um. **Tudo** mostra o melhor de cada slot e quanto dá comprando tudo junto.
-4. **Direita:** as opções do slot. Clique numa linha para buscar no AH. Num combo de arma, o 1º clique busca a arma e o 2º a secundária, ou clique no ícone de cada peça.
-5. **Em cima:**
-   - o **Papel**, no canto direito;
-   - o **level** (Meu lvl, +3, +5, +10);
-   - o **Máx. por peça**: o número, mais a moeda no botão do lado;
-   - **Só o que cabe no meu gold**.
+Open it with the green button on the right edge of the character window, with **Gear upgrade** at the auctioneer, or by typing `/fu`. The first time, at the auctioneer, it scans everything and fills the window when it is done.
 
-   Tudo fica salvo por personagem.
+On the left are the slots, with the best gain of each. On the right, the options for the one you chose: click to search it at the auction house. `/fu quests`, `/fu dungeons` and `/fu vendedores` work anywhere.
 
-O ganho é em **pontos**: a soma de cada stat da peça vezes o peso do seu papel, menos a do que está equipado. Passe o mouse em **Ganho** para ver os pesos. O detalhe está em [docs/pontuacao.md](docs/pontuacao.md).
+The gain is in points: each stat of the piece times its weight for your role, minus what you are wearing.
 
-Sem o leiloeiro aberto, a janela usa a última varredura do reino, que fica guardada. Varreduras com mais de 14 dias são apagadas.
+It takes the look of **ElvUI** or **EllesmereUI** if you have them, and uses the scan of **Auctionator** when there is one.
 
-## Classes
+## How it was made
 
-Todas as classes do Classic estão na tabela. O primeiro papel de cada uma é o padrão.
+Lua, with its own database of where each item comes from. The documents are in Portuguese: [how the code is divided](docs/arquitetura.md), [the points](docs/pontuacao.md), [the sources](docs/fontes.md) and [the tests outside the game](docs/desenvolvimento.md).
 
-| Classe | Armadura | Papéis |
-|---|---|---|
-| Warrior | malha, placa no 40 · escudo · duas armas | DPS (força), Tank |
-| Paladino | malha, placa no 40 · escudo | Cura, Tank, DPS (força) |
-| Caçador | couro, malha no 40 · duas armas | Caçador |
-| Ladino | couro · duas armas | DPS (agilidade) |
-| Priest, Mago, Warlock | pano | Cura ou Dano mágico |
-| Shaman | couro, malha no 40 · escudo | Cura, Dano mágico, DPS (força) |
-| Druida | couro | Cura, Dano mágico, DPS (agilidade), Tank |
+## License
 
-As armas de cada classe estão em [docs/classes.md](docs/classes.md).
-
-## Idioma do jogo
-
-Os atributos vêm do `GetItemStats`, que funciona em qualquer idioma. Mas parte dos stats só aparece no tooltip, e essa leitura é **em inglês**: crítico, acerto, defesa, bloqueio e a cura de alguns itens do Forever. Com o jogo em outro idioma, esses stats ficam de fora. Veja [docs/idioma.md](docs/idioma.md).
-
-## Junto com outros addons
-
-- **EllesmereUI** ou **ElvUI**: a janela pega o visual deles.
-- **Auctionator**: se ele fizer a varredura completa com o AH aberto, o FindUpgrade aproveita.
-- **VaultSync** (addon pessoal): se estiver ligado, o FindUpgrade usa a varredura dele em vez de varrer de novo.
-
-## Documentação
-
-- [docs/arquitetura.md](docs/arquitetura.md): como o código está dividido, o caminho dos dados e o que fica salvo.
-- [docs/pontuacao.md](docs/pontuacao.md): pesos de cada papel, combos de arma, filtros e o que não é levado em conta.
-- [docs/fontes.md](docs/fontes.md): Quests, Dungeons e Vendedores, e o banco de fontes que vem junto.
-- [docs/classes.md](docs/classes.md): armadura, armas e papéis de cada classe, e como mudar.
-- [docs/idioma.md](docs/idioma.md): o que depende do idioma do cliente.
-- [docs/desenvolvimento.md](docs/desenvolvimento.md): testes fora do jogo e como contribuir.
-
-## Licença
-
-[GPL-3.0](LICENSE). O banco de fontes junta dados do LootGoblin e do Wishwell Forever, com os créditos e as licenças em [THIRD_PARTY.md](THIRD_PARTY.md).
+[GPL-3.0](LICENSE). The database joins data from LootGoblin and Wishwell Forever, credited in [THIRD_PARTY.md](THIRD_PARTY.md).
